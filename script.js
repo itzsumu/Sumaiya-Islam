@@ -19,12 +19,13 @@ if (typeof AOS !== "undefined") {
 const themeToggle = document.getElementById("themeToggle");
 const body = document.body;
 
-// Load saved theme
 const savedTheme = localStorage.getItem("portfolio-theme") || "light";
 
 body.setAttribute("data-theme", savedTheme);
 
 function updateThemeButton() {
+    if (!themeToggle) return;
+
     const currentTheme = body.getAttribute("data-theme");
 
     if (currentTheme === "dark") {
@@ -62,8 +63,8 @@ function createCarousel(options) {
     const dotsContainer = document.getElementById(options.dotsId);
     const carousel = document.querySelector(options.carouselSelector);
 
+    // Skip if this carousel does not exist on the current page
     if (!track || !prevButton || !nextButton || !dotsContainer) {
-        console.warn("Carousel elements not found:", options.trackId);
         return;
     }
 
@@ -184,7 +185,6 @@ function createCarousel(options) {
         }, 200);
     });
 
-    // Initial setup
     updateCarousel();
     startAutoSlide();
 }
@@ -231,31 +231,45 @@ createCarousel({
     }
 });
 
-/* NAVBAR LOGO ON SCROLL */
+
+/* =========================
+   NAVBAR LOGO ON SCROLL
+========================= */
 
 const navbar = document.querySelector(".navbar");
 
-window.addEventListener("scroll", () => {
-    if (window.scrollY > 50) {
-        navbar.classList.add("scrolled");
-    } else {
-        navbar.classList.remove("scrolled");
-    }
-});
+if (navbar) {
+    window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+            navbar.classList.add("scrolled");
+        } else {
+            navbar.classList.remove("scrolled");
+        }
+    });
+}
+
 
 /* =========================
    MOBILE HAMBURGER MENU
 ========================= */
 
-const navbarElement = document.querySelector(".navbar");
 const hamburgerButton = document.getElementById("hamburger");
 const navMenuElement = document.getElementById("navMenu");
 
-if (navbarElement && hamburgerButton && navMenuElement) {
+if (navbar && hamburgerButton && navMenuElement) {
 
-    // Open and close menu
+    function closeMenu() {
+        navbar.classList.remove("menu-open");
+
+        hamburgerButton.setAttribute("aria-expanded", "false");
+        hamburgerButton.setAttribute(
+            "aria-label",
+            "Open navigation menu"
+        );
+    }
+
     hamburgerButton.addEventListener("click", () => {
-        const isOpen = navbarElement.classList.toggle("menu-open");
+        const isOpen = navbar.classList.toggle("menu-open");
 
         hamburgerButton.setAttribute("aria-expanded", isOpen);
         hamburgerButton.setAttribute(
@@ -264,30 +278,22 @@ if (navbarElement && hamburgerButton && navMenuElement) {
         );
     });
 
-    // Close menu after clicking a navigation link
+    // Close menu after selecting a link
     navMenuElement.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", () => {
-            navbarElement.classList.remove("menu-open");
-            hamburgerButton.setAttribute("aria-expanded", "false");
-            hamburgerButton.setAttribute("aria-label", "Open navigation menu");
-        });
+        link.addEventListener("click", closeMenu);
     });
 
-    // Close menu when pressing Escape
+    // Close menu with Escape
     document.addEventListener("keydown", event => {
         if (event.key === "Escape") {
-            navbarElement.classList.remove("menu-open");
-            hamburgerButton.setAttribute("aria-expanded", "false");
-            hamburgerButton.setAttribute("aria-label", "Open navigation menu");
+            closeMenu();
         }
     });
 
-    // Close menu when switching back to desktop
+    // Close menu when returning to desktop
     window.addEventListener("resize", () => {
         if (window.innerWidth > 768) {
-            navbarElement.classList.remove("menu-open");
-            hamburgerButton.setAttribute("aria-expanded", "false");
-            hamburgerButton.setAttribute("aria-label", "Open navigation menu");
+            closeMenu();
         }
     });
 }
