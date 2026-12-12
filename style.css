@@ -246,6 +246,7 @@ section {
     font-size: 0;
     cursor: pointer;
     transition: 0.3s ease;
+    transition: 0.3s ease;
 }
 
 .nav-actions .theme-toggle::before {
@@ -258,8 +259,10 @@ body[data-theme="dark"] .nav-actions .theme-toggle::before {
 }
 
 .nav-actions .theme-toggle:hover {
+    background: transparent;
     color: var(--primary);
     border-color: var(--primary);
+    transform: translateY(-2px);
 }
 
 /* CONTACT BUTTON */
