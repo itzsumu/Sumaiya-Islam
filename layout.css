@@ -341,6 +341,16 @@ body.home-layout .language-level {
 /* Contact */
 body.home-layout .contact-card { text-align: center; margin-bottom: 54px; }
 body.home-layout .footer-content { max-width: 760px; margin: 0 auto; }
+body.home-layout .contact-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+body.home-layout .contact-icon {
+    width: 18px;
+    height: 18px;
+    flex: none;
+}
 
 @media (max-width: 1020px) {
     /* Narrower but still symmetric side padding, so centred content stays
