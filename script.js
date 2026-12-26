@@ -297,3 +297,77 @@ if (navbar && hamburgerButton && navMenuElement) {
         }
     });
 }
+
+
+/* =========================
+   HOMEPAGE TYPING LINE
+========================= */
+
+const typingRole = document.getElementById("typingRole");
+
+if (typingRole) {
+    const roles = [
+        "Frontend Developer",
+        "Responsive Web Developer",
+        "Building with React and Next.js"
+    ];
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!reduceMotion) {
+        let roleIndex = 0;
+        let charIndex = roles[0].length;
+        let deleting = true;
+
+        const tick = () => {
+            const role = roles[roleIndex];
+            charIndex += deleting ? -1 : 1;
+            typingRole.textContent = role.slice(0, Math.max(0, charIndex));
+
+            let delay = deleting ? 42 : 72;
+            if (!deleting && charIndex === role.length) {
+                deleting = true;
+                delay = 1700;
+            } else if (deleting && charIndex === 0) {
+                deleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                delay = 320;
+            }
+            window.setTimeout(tick, delay);
+        };
+
+        window.setTimeout(tick, 1700);
+    }
+}
+
+
+/* =========================
+   HOMEPAGE ICON NAV ACTIVE STATE
+========================= */
+
+const layoutNavLinks = document.querySelectorAll(".card-nav a, .mobile-dock a");
+const layoutSections = ["home", "about", "skills", "projects", "education", "languages", "contact"]
+    .map(id => document.getElementById(id))
+    .filter(Boolean);
+
+if (layoutNavLinks.length && layoutSections.length && "IntersectionObserver" in window) {
+    const setActiveSection = id => {
+        layoutNavLinks.forEach(link => {
+            const isActive = link.getAttribute("href") === `#${id}`;
+            link.classList.toggle("active", isActive);
+            if (isActive) {
+                link.setAttribute("aria-current", "true");
+            } else {
+                link.removeAttribute("aria-current");
+            }
+        });
+    };
+
+    const sectionObserver = new IntersectionObserver(entries => {
+        const visible = entries
+            .filter(entry => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActiveSection(visible.target.id);
+    }, { rootMargin: "-35% 0px -50% 0px", threshold: [0, 0.15, 0.4] });
+
+    layoutSections.forEach(section => sectionObserver.observe(section));
+}
