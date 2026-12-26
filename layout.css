@@ -113,6 +113,16 @@ body.home-layout .image-frame img {
 body.home-layout .hero h1 { line-height: 1.12; }
 body.home-layout .hero h1 span { color: var(--primary); }
 
+/* Centre the paragraph block itself on the same axis as the photo,
+   heading, typing line, buttons and socials. The base stylesheet caps
+   .hero-left p at 590px with no auto margins, which left the block
+   shifted left inside the centred hero column. */
+body.home-layout .hero-left p {
+    max-width: 720px;
+    margin-inline: auto;
+    text-align: center;
+}
+
 body.home-layout .typing-line {
     min-height: 1.6em;
     color: var(--heading);
