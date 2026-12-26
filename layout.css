@@ -202,10 +202,40 @@ body.home-layout .project-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
     gap: 24px;
-    transform: none !important;
 }
 body.home-layout .project-card { height: 100%; min-width: 0; }
 body.home-layout .project-image img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Featured Projects: same continuous auto-scrolling strip as
+   Certificates, enabled by script.js duplicating the 9 cards.
+   Without JS (or with reduced motion) the readable grid stays. */
+body.home-layout .project-carousel.auto-scroll .project-slider {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+body.home-layout .project-carousel.auto-scroll .project-grid {
+    display: flex;
+    gap: 24px;
+    width: max-content;
+    max-width: none;
+    animation: project-scroll 60s linear infinite;
+    will-change: transform;
+}
+@keyframes project-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-50% - 12px)); }
+}
+body.home-layout .project-carousel.auto-scroll:hover .project-grid,
+body.home-layout .project-carousel.auto-scroll:active .project-grid,
+body.home-layout .project-carousel.auto-scroll.is-paused .project-grid,
+body.home-layout .project-carousel.auto-scroll:focus-within .project-grid {
+    animation-play-state: paused;
+}
+body.home-layout .project-carousel.auto-scroll .project-card {
+    flex: 0 0 min(360px, 82vw);
+    height: auto;
+}
 
 /* Education and certificates: separate full-width cards, in page order.
    Skills and Projects sit between them as their own full-width cards, so
@@ -224,19 +254,46 @@ body.home-layout .education-container {
     gap: 18px;
 }
 body.home-layout .education-card { min-width: 0; }
-body.home-layout .certificate-carousel { display: block; }
-body.home-layout .certificate-slider { overflow: visible; }
-body.home-layout .certificate-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-    transform: none !important;
+/* Certificates: continuous auto-scrolling strip, like the original
+   carousel, moving smoothly leftwards and looping seamlessly.
+   The track holds the 4 certificates twice; shifting by half the
+   track (plus half the gap) lands exactly on the duplicate set. */
+body.home-layout .certificate-carousel { display: block; max-width: none; }
+body.home-layout .certificate-carousel.auto-scroll .certificate-slider {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
 }
-body.home-layout .certificate-slide { min-width: 0; }
+body.home-layout .certificate-carousel.auto-scroll .certificate-track {
+    display: flex;
+    gap: 18px;
+    width: max-content;
+    max-width: none;
+    transition: none;
+    animation: certificate-scroll 28s linear infinite;
+    will-change: transform;
+}
+@keyframes certificate-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-50% - 9px)); }
+}
+/* Pause so a certificate can be looked at: hover, touch press, focus. */
+body.home-layout .certificate-carousel.auto-scroll:hover .certificate-track,
+body.home-layout .certificate-carousel.auto-scroll:active .certificate-track,
+body.home-layout .certificate-carousel.auto-scroll.is-paused .certificate-track,
+body.home-layout .certificate-carousel.auto-scroll:focus-within .certificate-track {
+    animation-play-state: paused;
+}
+body.home-layout .certificate-carousel.auto-scroll .certificate-slide {
+    flex: 0 0 min(380px, 78vw);
+    min-width: 0;
+}
+body.home-layout .certificate-slide a { height: auto; }
 body.home-layout .certificate-slide img {
     width: 100%;
+    height: auto;
     aspect-ratio: 4 / 3;
-    object-fit: cover;
+    object-fit: contain;
     border: 1px solid var(--border);
     border-radius: 16px;
     background: var(--background);
@@ -342,7 +399,8 @@ body.home-layout .footer-content { max-width: 760px; margin: 0 auto; }
     body.home-layout .hero-socials { margin-top: 16px; }
     body.home-layout .contact-card { margin-bottom: 24px; }
     body.home-layout .project-grid { grid-template-columns: 1fr; }
-    body.home-layout .certificate-grid { grid-template-columns: 1fr; }
+    body.home-layout .project-carousel.auto-scroll .project-card { flex-basis: min(320px, 84vw); }
+    body.home-layout .certificate-carousel.auto-scroll .certificate-slide { flex-basis: min(300px, 80vw); }
     body.home-layout .language-row { grid-template-columns: 48px 1fr; }
     body.home-layout .language-code { width: 48px; height: 48px; }
     body.home-layout .language-level { grid-column: 2; justify-self: start; }
@@ -361,6 +419,19 @@ body.home-layout .footer-content { max-width: 760px; margin: 0 auto; }
 
 @media (prefers-reduced-motion: reduce) {
     body.home-layout .typing-cursor { animation: none; }
+    /* No auto movement; strips stay reachable by manual scroll. */
+    body.home-layout .project-carousel.auto-scroll .project-grid { animation: none; }
+    body.home-layout .project-carousel.auto-scroll .project-slider {
+        overflow-x: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+    body.home-layout .certificate-carousel.auto-scroll .certificate-track { animation: none; }
+    body.home-layout .certificate-carousel.auto-scroll .certificate-slider {
+        overflow-x: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
     body.home-layout .card-nav a,
     body.home-layout .mobile-dock a { transition: none; }
 }

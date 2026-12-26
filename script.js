@@ -371,3 +371,45 @@ if (layoutNavLinks.length && layoutSections.length && "IntersectionObserver" in 
 
     layoutSections.forEach(section => sectionObserver.observe(section));
 }
+
+
+/* =========================
+   AUTO-SCROLLING STRIPS
+   Featured Projects and Certificates move smoothly leftwards
+   and loop, like the original carousels. The track items are
+   duplicated once for a seamless loop; duplicates are hidden
+   from assistive tech and not tabbable. Hover, touch and
+   focus pause the movement (see layout.css). With reduced
+   motion nothing is duplicated and the static layout stays.
+========================= */
+
+(function () {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const strips = [
+        { carousel: ".project-carousel", track: ".project-grid" },
+        { carousel: ".certificate-carousel", track: ".certificate-track" }
+    ];
+
+    strips.forEach(({ carousel, track }) => {
+        const carouselEl = document.querySelector(carousel);
+        const trackEl = carouselEl && carouselEl.querySelector(track);
+        if (!carouselEl || !trackEl || !trackEl.children.length) return;
+
+        Array.from(trackEl.children).forEach(item => {
+            const clone = item.cloneNode(true);
+            clone.setAttribute("aria-hidden", "true");
+            clone.querySelectorAll("a, button").forEach(el => el.setAttribute("tabindex", "-1"));
+            clone.querySelectorAll("img").forEach(img => img.setAttribute("alt", ""));
+            trackEl.appendChild(clone);
+        });
+
+        carouselEl.classList.add("auto-scroll");
+
+        // Touch press pauses; releasing resumes.
+        carouselEl.addEventListener("pointerdown", () => carouselEl.classList.add("is-paused"));
+        ["pointerup", "pointercancel", "pointerleave"].forEach(eventName =>
+            carouselEl.addEventListener(eventName, () => carouselEl.classList.remove("is-paused"))
+        );
+    });
+})();
