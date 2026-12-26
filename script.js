@@ -413,3 +413,36 @@ if (layoutNavLinks.length && layoutSections.length && "IntersectionObserver" in 
         );
     });
 })();
+
+/* =========================
+   NAV HANDOVER AFTER HERO
+   Top navbar stays for the home/hero part only. Once the hero
+   has scrolled past, body.past-hero hides the top navbar and
+   (on mobile) reveals the bottom dock; the side icon nav lives
+   in the About-onwards cards. Handles direct loads at an
+   anchor such as #projects, resize and hash changes.
+========================= */
+
+(function () {
+    const hero = document.getElementById("home");
+    if (!hero || !document.body.classList.contains("home-layout")) return;
+
+    const updateNavHandover = () => {
+        const heroBottom = hero.offsetTop + hero.offsetHeight;
+        const pastHero = window.scrollY + 90 >= heroBottom;
+        document.body.classList.toggle("past-hero", pastHero);
+        if (pastHero && navbar && navbar.classList.contains("menu-open")) {
+            navbar.classList.remove("menu-open");
+            if (hamburgerButton) {
+                hamburgerButton.setAttribute("aria-expanded", "false");
+                hamburgerButton.setAttribute("aria-label", "Open navigation menu");
+            }
+        }
+    };
+
+    window.addEventListener("scroll", updateNavHandover, { passive: true });
+    window.addEventListener("resize", updateNavHandover);
+    window.addEventListener("hashchange", () => window.setTimeout(updateNavHandover, 60));
+    window.addEventListener("load", updateNavHandover);
+    updateNavHandover();
+})();

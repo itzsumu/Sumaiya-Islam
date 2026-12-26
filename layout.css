@@ -447,3 +447,105 @@ body.home-layout .skills-preview-card {
     justify-content: flex-start;
 }
 body.home-layout .hero-left { flex: none; width: 100%; }
+
+/* Sumu's follow-up changes: nav handover, skill previews, languages.
+   Top navbar belongs to the home/hero part only; the side icon nav
+   starts from About onwards (hero card has no card-nav), and the
+   mobile dock appears only after the hero. script.js toggles
+   body.past-hero on scroll/resize/load. */
+body.home-layout .navbar {
+    transition: transform .35s ease, opacity .35s ease;
+    will-change: transform, opacity;
+}
+body.home-layout.past-hero .navbar {
+    transform: translateY(-110%);
+    opacity: 0;
+    pointer-events: none;
+}
+body.home-layout .layout-card { scroll-margin-top: 28px; }
+body.home-layout .hero.layout-card {
+    /* No side nav in the hero, so narrower symmetric padding;
+       content stays exactly centred in the whole card. */
+    padding-left: 72px;
+    padding-right: 72px;
+    scroll-margin-top: 0;
+}
+
+/* Homepage skill previews: a few chips, then a "+N more" chip;
+   the full lists live on skills.html via View All Skills. */
+body.home-layout .skill-chips .skill-more {
+    background: transparent;
+    border-style: dashed;
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* Languages: two elegant cards, no invented levels. */
+body.home-layout .language-grid {
+    max-width: 860px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+body.home-layout .language-card {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    align-items: center;
+    gap: 8px 18px;
+    padding: 26px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at 0% 0%, var(--soft-tint) 0, transparent 65%),
+        var(--background);
+    text-align: left;
+}
+body.home-layout .language-glyph {
+    grid-row: span 2;
+    width: 64px;
+    height: 64px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-size: 26px;
+    font-weight: 800;
+    box-shadow: 0 0 0 8px var(--soft-tint);
+}
+body.home-layout .language-text h3 { color: var(--heading); line-height: 1.3; }
+body.home-layout .language-native { color: var(--primary); font-size: .82em; }
+body.home-layout .language-text p { color: var(--text); }
+body.home-layout .language-card .language-level {
+    grid-column: 2;
+    justify-self: start;
+}
+
+@media (max-width: 1020px) {
+    body.home-layout .hero.layout-card { padding-left: 56px; padding-right: 56px; }
+}
+
+@media (max-width: 760px) {
+    body.home-layout .hero.layout-card { padding-left: 22px; padding-right: 22px; }
+    /* Dock hidden while the hero (with the top navbar) is in view;
+       it slides in from About onwards. */
+    body.home-layout .mobile-dock {
+        opacity: 0;
+        transform: translate(-50%, 18px);
+        pointer-events: none;
+        transition: opacity .35s ease, transform .35s ease;
+    }
+    body.home-layout.past-hero .mobile-dock {
+        opacity: 1;
+        transform: translate(-50%, 0);
+        pointer-events: auto;
+    }
+    body.home-layout .language-grid { grid-template-columns: 1fr; }
+    body.home-layout .language-card { padding: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.home-layout .navbar,
+    body.home-layout .mobile-dock { transition: none; }
+}
