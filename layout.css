@@ -468,7 +468,11 @@ body.home-layout .hero.layout-card {
        content stays exactly centred in the whole card. */
     padding-left: 72px;
     padding-right: 72px;
-    scroll-margin-top: 0;
+    /* Returning via the Home anchor: leave room for the returning
+       sticky top navbar (~76px) so it does not overlay the top of
+       the profile photo. Hero card top lands 96px below the viewport
+       top, clear of the navbar on desktop and mobile. */
+    scroll-margin-top: 96px;
 }
 
 /* Homepage skill previews: a few chips, then a "+N more" chip;
