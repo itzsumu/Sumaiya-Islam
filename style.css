@@ -14,51 +14,58 @@
 /* LIGHT MODE - DEFAULT */
 :root {
     color-scheme: light;
-    --primary: #7B1E34;
-    --primary-dark: #64172A;
-    --background: #FAF6F6;
-    --white: #FFFFFF;
-    --card: #FFFFFF;
-    --heading: #1A1214;
-    --text: #786970;
-    --border: #E8DDE1;
-    --light-blue: #F3DDE2;
-    --soft-tint: #F3DDE2;
-    --tag-text: #7B1E34;
-    --nav-text: #786970;
-    --navbar-bg: rgba(255, 255, 255, 0.96);
-    --footer-bg: #F3DDE2;
-    --project-tag-bg: #F3DDE2;
-    --project-tag-text: #7B1E34;
-    --shadow: rgba(123, 30, 52, 0.08);
-    --hover-border: #C77B90;
+    /* Sumu's colour gradient: deep burgundy #59171b to peach #fed7b8 */
+    --primary: #59171b;
+    --primary-dark: #3f0f13;
+    --on-primary: #fed7b8;
+    --background: #fdeeda;
+    --page-gradient: linear-gradient(135deg, #fed7b8 0%, #fde8d2 38%, #fff6ec 70%, #f7c9a3 100%);
+    --white: #fffaf3;
+    --card: #fffaf3;
+    --heading: #3a1114;
+    --text: #6b3a34;
+    --border: #e8bfa5;
+    --light-blue: #fbe3cb;
+    --soft-tint: #fbe3cb;
+    --tag-text: #59171b;
+    --nav-text: #6b3a34;
+    --navbar-bg: rgba(255, 244, 232, 0.94);
+    --footer-bg: #fbe3cb;
+    --project-tag-bg: #fbe3cb;
+    --project-tag-text: #59171b;
+    --shadow: rgba(89, 23, 27, 0.14);
+    --hover-border: #b96a52;
 }
 
 /* DARK MODE */
 body[data-theme="dark"] {
     color-scheme: dark;
-    --primary: #E0607A;
-    --primary-dark: #F08096;
-    --background: #0E0C0D;
-    --white: #181315;
-    --card: #181315;
-    --heading: #F4EDEF;
-    --text: #B9AAB0;
-    --border: #33252B;
-    --light-blue: #2B1118;
-    --soft-tint: #2B1118;
-    --tag-text: #E89AAA;
-    --nav-text: #B9AAB0;
-    --navbar-bg: rgba(24, 19, 21, 0.96);
-    --footer-bg: #181315;
-    --project-tag-bg: #2B1118;
-    --project-tag-text: #E89AAA;
-    --shadow: rgba(0, 0, 0, 0.2);
-    --hover-border: #8E1B3A;
+    /* Same gradient, dark side: burgundy ground, peach accents */
+    --primary: #fed7b8;
+    --primary-dark: #f7c9a3;
+    --on-primary: #59171b;
+    --background: #2a0b0e;
+    --page-gradient: linear-gradient(135deg, #1d0709 0%, #59171b 48%, #3a1114 78%, #6e2a24 100%);
+    --white: #381418;
+    --card: #381418;
+    --heading: #fed7b8;
+    --text: #f3d3b8;
+    --border: #7a4038;
+    --light-blue: #4a1d20;
+    --soft-tint: #4a1d20;
+    --tag-text: #fed7b8;
+    --nav-text: #f3d3b8;
+    --navbar-bg: rgba(42, 11, 14, 0.94);
+    --footer-bg: #381418;
+    --project-tag-bg: #4a1d20;
+    --project-tag-text: #fed7b8;
+    --shadow: rgba(0, 0, 0, 0.35);
+    --hover-border: #fed7b8;
 }
 
 body {
-    background: var(--background);
+    background: var(--page-gradient);
+    background-attachment: fixed;
     color: var(--heading);
     line-height: 1.7;
     transition: background 0.3s ease, color 0.3s ease;
@@ -108,7 +115,7 @@ section {
     align-items: center;
     justify-content: center;
     background: var(--primary);
-    color: white;
+    color: var(--on-primary);
     border-radius: 11px;
     font-size: 20px;
     font-weight: 800;
@@ -260,7 +267,7 @@ body[data-theme="dark"] .nav-actions .theme-toggle::before {
 
 .nav-actions .theme-toggle:hover {
     background: var(--primary);
-    color: #FFFFFF;
+    color: var(--on-primary);
     border-color: var(--primary);
     transform: translateY(-2px);
 }
@@ -273,7 +280,7 @@ body[data-theme="dark"] .nav-actions .theme-toggle::before {
     justify-content: center;
     padding: 12px 23px;
     background: var(--primary);
-    color: white;
+    color: var(--on-primary);
     border-radius: 30px;
     font-size: 14px;
     font-weight: 700;
@@ -283,7 +290,7 @@ body[data-theme="dark"] .nav-actions .theme-toggle::before {
 
 .nav-contact:hover {
     background: var(--primary-dark);
-    color: white;
+    color: var(--on-primary);
     transform: translateY(-2px);
 }
 
@@ -366,7 +373,7 @@ body[data-theme="dark"] .nav-actions .theme-toggle::before {
 
 .btn {
     background: var(--primary-dark);
-    color: white;
+    color: var(--on-primary);
     border: 1px solid var(--primary-dark);
 }
 
@@ -695,7 +702,7 @@ body[data-theme="dark"] .nav-actions .theme-toggle::before {
 
 .project-link:hover {
     background: var(--primary);
-    color: #fff;
+    color: var(--on-primary);
     transform: translateY(-2px);
 }
 
@@ -716,7 +723,7 @@ body[data-theme="dark"] .nav-actions .theme-toggle::before {
 
 .project-btn:hover {
     background: var(--primary);
-    color: #fff;
+    color: var(--on-primary);
     border-color: var(--primary);
 }
 
@@ -799,7 +806,7 @@ footer {
 
 .contact-links a:hover {
     background: var(--primary-dark);
-    color: white;
+    color: var(--on-primary);
     border-color: var(--primary-dark);
 }
 
@@ -831,7 +838,7 @@ footer {
 
 .theme-toggle:hover {
     background: var(--primary);
-    color: white;
+    color: var(--on-primary);
     border-color: var(--primary);
     transform: translateY(-2px);
 }
@@ -992,7 +999,7 @@ footer {
 
 .certificate-btn:hover {
     background: var(--primary);
-    color: #FFFFFF;
+    color: var(--on-primary);
     border-color: var(--primary);
 }
 
@@ -1595,7 +1602,7 @@ button:focus-visible {
 
     border-radius: 10px;
     background: var(--primary);
-    color: #ffffff !important;
+    color: var(--on-primary) !important;
 
     font-size: 13px;
     font-weight: 800;
@@ -1812,7 +1819,7 @@ button:focus-visible {
 }
 
 .back-to-portfolio:hover {
-    color: #fff;
+    color: var(--on-primary);
     background: var(--primary);
     transform: translateY(-2px);
 }
@@ -2325,7 +2332,7 @@ body[data-theme="dark"] .skill-logo[src*="githubcopilot"] {
 
 .secondary-project-btn:hover {
     background: var(--primary);
-    color: #FFFFFF;
+    color: var(--on-primary);
 }
 
 .details-bottom-link {
@@ -2415,7 +2422,7 @@ body[data-theme="dark"] .skill-logo[src*="githubcopilot"] {
 }
 
 .nav-icon:hover {
-    color: #FFFFFF;
+    color: var(--on-primary);
     background: var(--primary);
     border-color: var(--primary);
     transform: translateY(-2px);
